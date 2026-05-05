@@ -1,5 +1,6 @@
 #include<iostream>
 #include<cstring>
+#include<stack>
 #define MAX 20
 
 using namespace std;
@@ -133,6 +134,35 @@ public:
     Node *getRoot()
     {
         return root;
+    }
+
+
+    void postorder()
+    {
+
+        stack<Node*>stk1,stk2;
+        Node *curr;
+
+        stk1.push(root);
+        while(!stk1.empty())
+        {
+            curr=stk1.top();
+            stk1.pop();
+            stk2.push(curr);
+
+            if(curr->left!=NULL)
+                stk1.push(curr->left);
+
+            if(curr->right!=NULL)
+                stk1.push(curr->right);
+
+        }
+        while(!stk2.empty())
+        {
+            curr=stk2.top();
+            cout<<curr->data<<" ";
+            stk2.pop();
+        }
     }
 
     
